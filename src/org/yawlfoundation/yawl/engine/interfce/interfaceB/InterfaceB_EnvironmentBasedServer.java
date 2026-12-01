@@ -25,6 +25,7 @@ import org.yawlfoundation.yawl.engine.YSpecificationID;
 import org.yawlfoundation.yawl.engine.interfce.Marshaller;
 import org.yawlfoundation.yawl.engine.interfce.ServletUtils;
 import org.yawlfoundation.yawl.engine.interfce.WorkItemRecord;
+import org.yawlfoundation.yawl.util.HttpUtil;
 import org.yawlfoundation.yawl.util.ShutdownTaskHandler;
 import org.yawlfoundation.yawl.util.ShutdownUtil;
 import org.yawlfoundation.yawl.util.StringUtil;
@@ -85,7 +86,7 @@ public class InterfaceB_EnvironmentBasedServer extends HttpServlet {
             }
             
             // retrieve the URL of the YAWL Engine from the web.xml file.
-            String engineBackendAddress = context.getInitParameter("InterfaceB_BackEnd");
+            String engineBackendAddress = HttpUtil.rewriteClientURL(context.getInitParameter("InterfaceB_BackEnd"));
             _controller.setUpInterfaceBClient(engineBackendAddress);
 
             //If there is an auth proxy firewall and it has been configured it in the

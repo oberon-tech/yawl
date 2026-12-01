@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.resourcing.rsInterface;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.engine.interfce.Interface_Client;
 import org.yawlfoundation.yawl.resourcing.calendar.CalendarEntry;
 import org.yawlfoundation.yawl.resourcing.calendar.ResourceCalendar;
@@ -34,7 +37,7 @@ import java.util.Map;
 public class ResourceCalendarGatewayClient extends Interface_Client {
 
     /** the uri of the resource service's __ calendar gateway__
-     * a default would be "http://localhost:8080/resourceService/calendarGateway"
+     * a default would be "http://YAWL_WEBAPP_HOST:YAWL_WEBAPP_PORT/resourceService/calendarGateway"
      */
     private String _serviceURI ;
 

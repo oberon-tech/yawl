@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.engine.interfce.interfaceE;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.engine.YSpecificationID;
 import org.yawlfoundation.yawl.engine.interfce.Interface_Client;
 import org.yawlfoundation.yawl.util.PasswordEncryptor;
@@ -37,7 +40,7 @@ import java.util.Map;
 public class YLogGatewayClient extends Interface_Client {
 
     /** the uri of the YAWL Engine's __logGateway__
-     * a default would be "http://localhost:8080/yawl/logGateway"
+     * a default would be "http://YAWL_WEBAPP_HOST:YAWL_WEBAPP_PORT/yawl/logGateway"
      */
     private String _logURI;
 

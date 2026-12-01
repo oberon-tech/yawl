@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.mailService;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.engine.interfce.Interface_Client;
 import org.yawlfoundation.yawl.util.MailSettings;
 import org.yawlfoundation.yawl.util.PasswordEncryptor;
@@ -34,7 +37,7 @@ import java.util.Map;
 
 public class MailServiceClient extends Interface_Client {
 
-    private static final String DEFAULT_URI = "http://localhost:8080/mailService/gateway";
+    private static final String DEFAULT_URI = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/mailService/gateway";
 
     protected String _msURI;                   // the uri of the Mail Service Gateway
 

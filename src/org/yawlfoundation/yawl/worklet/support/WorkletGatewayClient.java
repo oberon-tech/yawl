@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.worklet.support;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.jdom2.Element;
 import org.yawlfoundation.yawl.elements.YAttributeMap;
 import org.yawlfoundation.yawl.engine.YSpecificationID;
@@ -44,7 +47,7 @@ import java.util.Set;
 
 public class WorkletGatewayClient extends Interface_Client {
 
-    private static final String DEFAULT_URI = "http://localhost:8080/workletService/gateway";
+    private static final String DEFAULT_URI = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/workletService/gateway";
 
     protected String _wsURI;                   // the uri of the Worklet Service Gateway
 

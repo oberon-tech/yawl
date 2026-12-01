@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.cost.interfce;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URI;
@@ -32,7 +35,7 @@ import java.util.Map;
  */
 public class ModelUpload {
 
-    private String url = "http://localhost:8080/costService/gateway";
+    private String url = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/costService/gateway";
     private Map<String, String> params = new Hashtable<String, String>();
 
     public ModelUpload() {}

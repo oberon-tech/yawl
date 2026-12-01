@@ -1,7 +1,8 @@
 <%@ page import="org.yawlfoundation.yawl.engine.interfce.Marshaller" %>
 <%@ page import="org.yawlfoundation.yawl.engine.interfce.WorkItemRecord" %>
 <%@ page import="org.yawlfoundation.yawl.resourcing.rsInterface.WorkQueueGatewayClient" %>
-    <%--
+<%@ page import="org.yawlfoundation.yawl.util.HttpUtil" %>
+<%--
   ~ Copyright (c) 2004-2020 The YAWL Foundation. All rights reserved.
   ~ The YAWL Foundation is a collaboration of individuals and
   ~ organisations who are committed to improving workflow technology.
@@ -92,7 +93,7 @@
         String handle = request.getParameter("handle");
         String redirectURL = request.getParameter("source");
 
-        String wqURL = "http://localhost:8080/resourceService/workqueuegateway";
+        String wqURL = "http://" + HttpUtil.YAWL_WEBAPP_HOST + ":" + HttpUtil.YAWL_WEBAPP_PORT + "/resourceService/workqueuegateway";
         WorkQueueGatewayClient wqClient = new WorkQueueGatewayClient(wqURL);
         itemXML = wqClient.getWorkItem(itemid, handle);
         

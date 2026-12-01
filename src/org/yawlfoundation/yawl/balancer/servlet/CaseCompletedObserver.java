@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.balancer.servlet;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.jdom2.Document;
 import org.yawlfoundation.yawl.elements.YAWLServiceReference;
 import org.yawlfoundation.yawl.elements.YTask;
@@ -39,7 +42,7 @@ import java.util.Set;
  */
 public class CaseCompletedObserver extends Interface_Client implements ObserverGateway {
 
-    private static final String BAL_URL = "http://localhost:8080/balancer/ib";
+    private static final String BAL_URL = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/balancer/ib";
 
 
     @Override

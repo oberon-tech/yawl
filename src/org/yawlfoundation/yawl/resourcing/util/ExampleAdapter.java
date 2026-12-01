@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.resourcing.util;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.resourcing.constraints.AbstractConstraint;
 import org.yawlfoundation.yawl.resourcing.resource.Participant;
 import org.yawlfoundation.yawl.resourcing.rsInterface.ResourceGatewayClientAdapter;
@@ -38,7 +41,7 @@ public class ExampleAdapter extends ResourceGatewayClientAdapter {
     private String _handle ;
     private String _userName = "admin" ;
     private String _password = "YAWL" ;
-    private String _defURI = "http://localhost:8080/resourceService/gateway" ;
+    private String _defURI = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/resourceService/gateway" ;
 
     public ExampleAdapter() {
         super();

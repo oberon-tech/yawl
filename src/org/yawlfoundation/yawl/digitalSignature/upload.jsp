@@ -13,6 +13,7 @@
 <%@ page import="org.yawlfoundation.yawl.engine.interfce.Marshaller" %>
 <%@ page import="org.yawlfoundation.yawl.engine.interfce.WorkItemRecord" %>
 <%@ page import="org.yawlfoundation.yawl.resourcing.rsInterface.WorkQueueGatewayClient" %>
+<%@ page import="org.yawlfoundation.yawl.util.HttpUtil"
 <%@ page import="java.io.File" %>
 <%@ page import="java.util.Iterator" %>
 <%@ page import="java.util.List" %>
@@ -51,7 +52,7 @@
             String password = null;
             String p12 = null;
             String Certificate = null;
-            String	Path = "http://localhost:8080/digitalSignature/files/";
+            String	Path = "http://" + HttpUtil.YAWL_WEBAPP_HOST + ":" + HttpUtil.YAWL_WEBAPP_PORT + "/digitalSignature/files/";
 
             if (ServletFileUpload.isMultipartContent(request))
             {
@@ -115,7 +116,7 @@
                     String itemid = (String) session.getAttribute("workitem");
                     String handle = (String) session.getAttribute("handle");
                     String dataString = new XMLOutputter(Format.getCompactFormat()).outputString(data);
-                    String wqURL = "http://localhost:8080/resourceService/workqueuegateway";
+                    String wqURL = "http://" + HttpUtil.YAWL_WEBAPP_HOST + ":" + HttpUtil.YAWL_WEBAPP_PORT + "/resourceService/workqueuegateway";
                     WorkQueueGatewayClient wqClient = new WorkQueueGatewayClient(wqURL);
                     wqClient.updateWorkItemData(itemid, dataString, handle);
                 }
@@ -125,7 +126,7 @@
 
                 String redirectURL = (String) session.getAttribute("redirectURL");
                 if (redirectURL == null) {
-                    redirectURL = "http://localhost:8080/resourceService/faces/userWorkQueues.jsp";
+                    redirectURL = "http://" + HttpUtil.YAWL_WEBAPP_HOST + ":" + HttpUtil.YAWL_WEBAPP_PORT + "/resourceService/faces/userWorkQueues.jsp";
                 }
 
                 // clean up our stored session attributes

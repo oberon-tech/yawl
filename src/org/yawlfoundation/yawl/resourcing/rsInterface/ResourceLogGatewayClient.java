@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.resourcing.rsInterface;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.engine.YSpecificationID;
 import org.yawlfoundation.yawl.engine.interfce.Interface_Client;
 import org.yawlfoundation.yawl.util.PasswordEncryptor;
@@ -38,7 +41,7 @@ import java.util.Set;
 public class ResourceLogGatewayClient extends Interface_Client {
 
     /** the uri of the YAWL Resource Service's __logGateway__
-     * a default would be "http://localhost:8080/resourceService/logGateway"
+     * a default would be "http://YAWL_WEBAPP_HOST:YAWL_WEBAPP_PORT/resourceService/logGateway"
      */
     private String _logURI;
 

@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.resourcing.rsInterface;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.engine.interfce.Interface_Client;
 import org.yawlfoundation.yawl.util.PasswordEncryptor;
 
@@ -35,7 +38,7 @@ import java.util.Map;
 public class ResourceGatewayClient extends Interface_Client {
 
     /** the uri of the resource service's __ resource gateway__
-     * a default would be "http://localhost:8080/resourceService/gateway"
+     * a default would be "http://YAWL_WEBAPP_HOST:YAWL_WEBAPP_PORT/resourceService/gateway"
      */
     private String _serviceURI ;
 

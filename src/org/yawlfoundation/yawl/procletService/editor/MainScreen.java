@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.procletService.editor;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 
 import org.yawlfoundation.yawl.engine.YSpecificationID;
 import org.yawlfoundation.yawl.engine.interfce.SpecificationData;
@@ -71,8 +74,8 @@ public class MainScreen {
   private static final int KEY_HANDLE_EXCEPTION = KeyEvent.VK_N;
   private static final int KEY_TEMPLATES = KeyEvent.VK_C;
   
-  private static String YAWLlocation = "http://localhost:8080/yawl/ib";
-  private static String ProcletServiceLocation = "http://localhost:8080/procletService/ib";
+  private static String YAWLlocation = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/yawl/ib";
+  private static String ProcletServiceLocation = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/procletService/ib";
   private static String sUserId = "admin";
   private static String sPwd = "YAWL";
 
@@ -577,7 +580,7 @@ public class MainScreen {
 	    				  System.out.println(yidSelected.getUri());
 		    			  String dataReturn = "<" + yidSelected.getUri() + ">" + "</" + yidSelected.getUri() + ">";
 		    			  System.out.println("dataReturn is " + dataReturn);
-		    			  // http://localhost:8080/yawl/ib
+		    			  // http://YAWL_WEBAPP_HOST:YAWL_WEBAPP_PORT/yawl/ib
 		    			  String yawlResponse = client.launchCase(yidSelected, "", null,sessionHandle,ProcletServiceLocation);
 		    			  System.out.println("start case for " + yidSelected.getUri() + ", yawlResponse is " + yawlResponse);
 		    			  JOptionPane.showMessageDialog(null,

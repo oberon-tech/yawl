@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.worklet.support;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.jdom2.Element;
 import org.jdom2.IllegalAddException;
 import org.yawlfoundation.yawl.elements.data.YParameter;
@@ -51,7 +54,7 @@ public class EngineClient extends AbstractEngineClient {
     protected final InterfaceBWebsideController _controller;  // parent service listener
     private InterfaceX_ServiceSideClient _ixClient ;    // interface client to engine
 
-    private static final String DEF_URI = "http://localhost:8080/workletService/ib";
+    private static final String DEF_URI = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/workletService/ib";
     private static final String SERVICE_NAME = "workletService";
 
 

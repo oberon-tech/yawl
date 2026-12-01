@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.controlpanel.update;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.controlpanel.components.ComponentsPane;
 import org.yawlfoundation.yawl.controlpanel.preferences.UserPreferences;
 import org.yawlfoundation.yawl.controlpanel.pubsub.EngineStatus;
@@ -522,7 +525,7 @@ public class Updater implements PropertyChangeListener, EngineStatusListener {
                     String mapping = webXml.getIBServletMapping();
                     if (password != null) {
                         String url = mapping == null ? null :
-                                "http://localhost:8080/" + appName + mapping;
+                                "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/" + appName + mapping;
                         try {
                             success = registrar.add(appName, password, url);
                         } catch (IOException ioe) {

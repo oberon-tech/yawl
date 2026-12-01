@@ -26,6 +26,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.hibernate.ObjectNotFoundException;
 import org.yawlfoundation.yawl.engine.interfce.YHttpServlet;
 import org.yawlfoundation.yawl.util.HibernateEngine;
+import org.yawlfoundation.yawl.util.HttpUtil;
 import org.yawlfoundation.yawl.util.Sessions;
 import org.yawlfoundation.yawl.util.StringUtil;
 
@@ -64,7 +65,7 @@ public class DocumentStore extends YHttpServlet {
         // set up session connections
         _sessions = new Sessions();
         _sessions.setupInterfaceA(
-                context.getInitParameter("InterfaceA_Backend"),
+                HttpUtil.rewriteClientURL(context.getInitParameter("InterfaceA_Backend")),
                 context.getInitParameter("EngineLogonUserName"),
                 context.getInitParameter("EngineLogonPassword"));
 

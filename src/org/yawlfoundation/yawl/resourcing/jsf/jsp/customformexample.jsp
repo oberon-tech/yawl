@@ -1,5 +1,6 @@
 <%@ page import="org.jdom2.Element" %>
 <%@ page import="org.yawlfoundation.yawl.resourcing.rsInterface.WorkQueueGatewayClient" %>
+<%@ page import="org.yawlfoundation.yawl.util.HttpUtil" %>
 <%@ page import="org.jdom2.output.XMLOutputter" %>
 <%@ page import="org.jdom2.output.Format" %>
 <%@ page import="org.jdom2.input.SAXBuilder" %>
@@ -57,7 +58,7 @@
     // If your forms are outside the resource service's webapp dir, place the
     // YResourceServiceClient.jar in the same location - it contains all the necessary
     // classes to communicate through the gateway
-    String wqURL = "http://localhost:8080/resourceService/workqueuegateway";
+    String wqURL = "http://" + HttpUtil.YAWL_WEBAPP_HOST + ":" + HttpUtil.YAWL_WEBAPP_PORT + "/resourceService/workqueuegateway";
     WorkQueueGatewayClient wqClient = new WorkQueueGatewayClient(wqURL);
 
     // get the workitem xml. If the form has refreshed, it will be stored in a session

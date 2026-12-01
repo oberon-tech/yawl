@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.cost.interfce;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.engine.YSpecificationID;
 import org.yawlfoundation.yawl.engine.interfce.Interface_Client;
 import org.yawlfoundation.yawl.util.PasswordEncryptor;
@@ -39,7 +42,7 @@ public class CostGatewayClient extends Interface_Client {
 
     /**
      * the uri of the YAWL Cost Service
-     * a default would be "http://localhost:8080/costService/gateway"
+     * a default would be "http://YAWL_WEBAPP_HOST:YAWL_WEBAPP_PORT/costService/gateway"
      */
     protected String _costURI;
 
@@ -54,7 +57,7 @@ public class CostGatewayClient extends Interface_Client {
 
 
     public CostGatewayClient() {
-        _costURI = "http://localhost:8080/costService/gateway";
+        _costURI = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/costService/gateway";
     }
 
 

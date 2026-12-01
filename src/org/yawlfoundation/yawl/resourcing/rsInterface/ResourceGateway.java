@@ -30,6 +30,7 @@ import org.yawlfoundation.yawl.resourcing.resource.*;
 import org.yawlfoundation.yawl.resourcing.resource.nonhuman.NonHumanCategory;
 import org.yawlfoundation.yawl.resourcing.resource.nonhuman.NonHumanResource;
 import org.yawlfoundation.yawl.resourcing.util.PluginFactory;
+import org.yawlfoundation.yawl.util.HttpUtil;
 import org.yawlfoundation.yawl.util.XNode;
 
 import jakarta.servlet.ServletContext;
@@ -69,12 +70,12 @@ public class ResourceGateway extends YHttpServlet {
                 ServletContext context = getServletContext();
 
                 // set the engine uri and the exception service uri (if enabled)
-                _rm.getClients().initClients(context.getInitParameter("InterfaceB_BackEnd"),
-                        context.getInitParameter("InterfaceX_BackEnd"),
-                        context.getInitParameter("InterfaceS_BackEnd"),
-                        context.getInitParameter("CostService_BackEnd"),
-                        context.getInitParameter("DocStore_BackEnd"),
-                        context.getInitParameter("MailService_BackEnd"));
+                _rm.getClients().initClients(HttpUtil.rewriteClientURL(context.getInitParameter("InterfaceB_BackEnd")),
+                        HttpUtil.rewriteClientURL(context.getInitParameter("InterfaceX_BackEnd")),
+                        HttpUtil.rewriteClientURL(context.getInitParameter("InterfaceS_BackEnd")),
+                        HttpUtil.rewriteClientURL(context.getInitParameter("CostService_BackEnd")),
+                        HttpUtil.rewriteClientURL(context.getInitParameter("DocStore_BackEnd")),
+                        HttpUtil.rewriteClientURL(context.getInitParameter("MailService_BackEnd")));
 
                 // set the path to external plugin classes (if any)
                 String pluginPath = context.getInitParameter("ExternalPluginsPath");

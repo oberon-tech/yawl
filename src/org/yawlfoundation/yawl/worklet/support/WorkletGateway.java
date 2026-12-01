@@ -26,7 +26,12 @@ import org.yawlfoundation.yawl.engine.interfce.Marshaller;
 import org.yawlfoundation.yawl.engine.interfce.ServletUtils;
 import org.yawlfoundation.yawl.engine.interfce.WorkItemRecord;
 import org.yawlfoundation.yawl.engine.interfce.YHttpServlet;
-import org.yawlfoundation.yawl.util.*;
+import org.yawlfoundation.yawl.util.HttpUtil;
+import org.yawlfoundation.yawl.util.JDOMUtil;
+import org.yawlfoundation.yawl.util.Sessions;
+import org.yawlfoundation.yawl.util.StringUtil;
+import org.yawlfoundation.yawl.util.XNode;
+import org.yawlfoundation.yawl.util.YBuildProperties;
 import org.yawlfoundation.yawl.worklet.WorkletService;
 import org.yawlfoundation.yawl.worklet.admin.AdminTasksManager;
 import org.yawlfoundation.yawl.worklet.admin.AdministrationTask;
@@ -81,9 +86,9 @@ public class WorkletGateway extends YHttpServlet {
                 String persistStr = context.getInitParameter("EnablePersistence");
                 WorkletConstants.setPersist(persistStr.equalsIgnoreCase("TRUE"));
 
-                WorkletConstants.setResourceServiceURL(context.getInitParameter("ResourceServiceURL"));
+                WorkletConstants.setResourceServiceURL(HttpUtil.rewriteClientURL(context.getInitParameter("ResourceServiceURL")));
 
-                String engineURI = context.getInitParameter("InterfaceB_BackEnd");
+                String engineURI = HttpUtil.rewriteClientURL(context.getInitParameter("InterfaceB_BackEnd"));
                 _ws.getEngineClient().initEngineURI(engineURI);
 
                 String ixStr = context.getInitParameter("EnableExceptionHandling");

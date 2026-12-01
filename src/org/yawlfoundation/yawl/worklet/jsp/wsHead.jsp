@@ -1,3 +1,4 @@
+<%@ page import="org.yawlfoundation.yawl.util.HttpUtil" %>
 <%@ page import="org.yawlfoundation.yawl.worklet.exception.ExceptionService" %>
 <%@ page import="org.yawlfoundation.yawl.worklet.WorkletService" %>
 <%@ page import="org.yawlfoundation.yawl.worklet.admin.AdminTasksManager" %>
@@ -53,7 +54,7 @@
         // set resource service admin page urls
         String resourceServiceURL = _workletService.getResourceServiceURL();
         if (resourceServiceURL == null) {
-            resourceServiceURL = "http://localhost:8080/resourceService";   // a default
+            resourceServiceURL = "http://" + HttpUtil.YAWL_WEBAPP_HOST + ":" + HttpUtil.YAWL_WEBAPP_PORT + "/resourceService";   // a default
         }
         if (!resourceServiceURL.endsWith("/")) {
             resourceServiceURL += "/";

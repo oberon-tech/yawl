@@ -19,6 +19,7 @@
 package org.yawlfoundation.yawl.monitor;
 
 import org.apache.logging.log4j.LogManager;
+import org.yawlfoundation.yawl.util.HttpUtil;
 
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.http.HttpServlet;
@@ -38,13 +39,13 @@ public class MonitorServlet extends HttpServlet {
 
             // load the urls of the required interfaces
             Map<String, String> urlMap = new Hashtable<String, String>();
-            String engineGateway = context.getInitParameter("EngineGateway");
+            String engineGateway = HttpUtil.rewriteClientURL(context.getInitParameter("EngineGateway"));
             if (engineGateway != null) urlMap.put("engineGateway", engineGateway);
-            String engineLogGateway = context.getInitParameter("EngineLogGateway");
-            if (engineGateway != null) urlMap.put("engineLogGateway", engineLogGateway);
-            String resourceGateway = context.getInitParameter("ResourceGateway");
-            if (engineGateway != null) urlMap.put("resourceGateway", resourceGateway);
-            String resourceLogGateway = context.getInitParameter("ResourceLogGateway");
+            String engineLogGateway = HttpUtil.rewriteClientURL(context.getInitParameter("EngineLogGateway"));
+            if (engineLogGateway != null) urlMap.put("engineLogGateway", engineLogGateway);
+            String resourceGateway = HttpUtil.rewriteClientURL(context.getInitParameter("ResourceGateway"));
+            if (resourceGateway != null) urlMap.put("resourceGateway", resourceGateway);
+            String resourceLogGateway = HttpUtil.rewriteClientURL(context.getInitParameter("ResourceLogGateway"));
             if (resourceLogGateway != null) urlMap.put("resourceLogGateway", resourceLogGateway);
 
             MonitorClient.getInstance().initInterfaces(urlMap); 

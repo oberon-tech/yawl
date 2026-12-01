@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.resourcing;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.engine.YSpecificationID;
 import org.yawlfoundation.yawl.engine.interfce.WorkItemRecord;
 import org.yawlfoundation.yawl.engine.interfce.interfaceB.InterfaceB_EnvironmentBasedClient;
@@ -53,7 +56,7 @@ public class InterfaceClients extends AbstractEngineClient {
     private DocStoreClient _docStoreClient;
     private MailClient _mailServiceClient;
 
-    private static final String DEF_URI = "http://localhost:8080/resourceService/ib";
+    private static final String DEF_URI = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/resourceService/ib";
     private static final String SERVICE_NAME = "resourceService";
 
 

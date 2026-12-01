@@ -23,6 +23,7 @@ import org.apache.logging.log4j.Logger;
 import org.yawlfoundation.yawl.cost.CostService;
 import org.yawlfoundation.yawl.cost.data.CostModelCache;
 import org.yawlfoundation.yawl.engine.YSpecificationID;
+import org.yawlfoundation.yawl.util.HttpUtil;
 import org.yawlfoundation.yawl.util.Sessions;
 import org.yawlfoundation.yawl.util.XNode;
 import org.yawlfoundation.yawl.util.XNodeParser;
@@ -61,16 +62,16 @@ public class CostGateway extends HttpServlet {
             _service = CostService.getInstance();
 
             // load and process init params from web.xml
-            String ixURI = context.getInitParameter("InterfaceX_BackEnd");
+            String ixURI = HttpUtil.rewriteClientURL(context.getInitParameter("InterfaceX_BackEnd"));
             if (ixURI != null) _service.setInterfaceXBackend(ixURI);
 
-            String rsLogURI = context.getInitParameter("ResourceServiceLogGateway");
+            String rsLogURI = HttpUtil.rewriteClientURL(context.getInitParameter("ResourceServiceLogGateway"));
             if (rsLogURI != null) _service.setResourceLogURI(rsLogURI);
 
-            String engineLogURI = context.getInitParameter("EngineLogGateway");
+            String engineLogURI = HttpUtil.rewriteClientURL(context.getInitParameter("EngineLogGateway"));
             if (engineLogURI != null) _service.setEngineLogURI(engineLogURI);
 
-            String rsOrgDataURI = context.getInitParameter("ResourceServiceOrgDataGateway");
+            String rsOrgDataURI = HttpUtil.rewriteClientURL(context.getInitParameter("ResourceServiceOrgDataGateway"));
             if (rsOrgDataURI != null) _service.setResourceOrgDataURI(rsOrgDataURI);
 
             String engineLogonName = context.getInitParameter("EngineLogonUserName");

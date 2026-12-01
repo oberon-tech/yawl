@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.wsif;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.engine.interfce.AuthenticationConfig;
 import org.apache.wsif.*;
 import org.apache.wsif.providers.ProviderUtils;
@@ -273,7 +276,7 @@ public class WSIFInvoker {
                     "####            the service.  This is either because:                    \n" +
                     "####               a) The authenication settings are not correct.        \n" +
                     "####                    This can be checked by pointing a browser to     \n" +
-                    "####                    http://localhost:8080/yawlWSInvoker and          \n" +
+                    "####                    http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/yawlWSInvoker and          \n" +
                     "####                    following the on screen instructions.            \n" +
                     "####               b) The WSDL at " + wsdlLocation + " is currently\n" +
                     "####                    unavailable.                                     \n" +

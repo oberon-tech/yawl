@@ -18,6 +18,8 @@
 
 package org.yawlfoundation.yawl.simulation;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.engine.interfce.SpecificationData;
 import org.yawlfoundation.yawl.engine.interfce.WorkItemRecord;
 import org.yawlfoundation.yawl.resourcing.WorkQueue;
@@ -53,7 +55,7 @@ public class YSimulator {
     private long _fastestCaseTime;
     private long _totalTime;
 
-    protected static final String DEFAULT_URL = ":8080/resourceService/workqueuegateway";
+    protected static final String DEFAULT_URL = ":" + YAWL_WEBAPP_PORT + "/resourceService/workqueuegateway";
     private static final String DEFAULT_USER = "admin";
     private static final String DEFAULT_PASSWORD = "YAWL";
     private static final SimpleDateFormat SDF = new SimpleDateFormat("HH:mm:ss.SSS");

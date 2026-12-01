@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.resourcing.rsInterface;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.engine.YSpecificationID;
 import org.yawlfoundation.yawl.engine.interfce.Interface_Client;
 import org.yawlfoundation.yawl.engine.interfce.WorkItemRecord;
@@ -43,7 +46,7 @@ public class WorkQueueGatewayClient extends Interface_Client {
 
     /**
      * the uri of the resource service's **workqueue gateway**
-     * a default would be "http://localhost:8080/resourceService/workqueuegateway"
+     * a default would be "http://YAWL_WEBAPP_HOST:YAWL_WEBAPP_PORT/resourceService/workqueuegateway"
      */
     private String _serviceURI;
 

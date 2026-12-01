@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.monitor;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.jdom2.Element;
 import org.yawlfoundation.yawl.engine.instance.CaseInstance;
 import org.yawlfoundation.yawl.engine.instance.ParameterInstance;
@@ -59,19 +62,19 @@ public class MonitorClient {
 
     protected void initInterfaces(Map<String, String> urlMap) {
         String url = urlMap.get("engineGateway");
-        if (url == null) url = "http://localhost:8080/yawl/ib";
+        if (url == null) url = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/yawl/ib";
         _interfaceBClient = new InterfaceB_EnvironmentBasedClient(url);
 
         url = urlMap.get("engineLogGateway");
-        if (url == null) url = "http://localhost:8080/yawl/logGateway";
+        if (url == null) url = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/yawl/logGateway";
         _logClient = new YLogGatewayClient(url);
 
         url = urlMap.get("resourceGateway");
-        if (url == null) url = "http://localhost:8080/resourceService/gateway";
+        if (url == null) url = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/resourceService/gateway";
         _resClient = new ResourceGatewayClient(url);
 
         url = urlMap.get("resourceLogGateway");
-        if (url == null) url = "http://localhost:8080/resourceService/logGateway";
+        if (url == null) url = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/resourceService/logGateway";
         _resLogClient = new ResourceLogGatewayClient(url);
     }
 

@@ -28,6 +28,7 @@ import org.yawlfoundation.yawl.engine.interfce.*;
 import org.yawlfoundation.yawl.engine.time.workdays.HolidayLoader;
 import org.yawlfoundation.yawl.exceptions.YAWLException;
 import org.yawlfoundation.yawl.exceptions.YPersistenceException;
+import org.yawlfoundation.yawl.util.HttpUtil;
 import org.yawlfoundation.yawl.util.StringUtil;
 
 import jakarta.servlet.ServletContext;
@@ -95,7 +96,7 @@ public class InterfaceB_EngineBasedServer extends YHttpServlet {
             }
 
             // add the reference to the default worklist
-            _engine.setDefaultWorklist(context.getInitParameter("DefaultWorklist"));
+            _engine.setDefaultWorklist(HttpUtil.rewriteClientURL(context.getInitParameter("DefaultWorklist")));
 
             // set flag for generic admin account (only if set to true)
             String allowAdminID = context.getInitParameter("AllowGenericAdminID");

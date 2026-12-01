@@ -856,7 +856,8 @@
         <copy todir="${temp.dir}/${wsInvoker.app.name}${webinf.dir}/util">
             <fileset dir="${classes.dir}${packageRoot}/util"
                      includes="JDOMUtil.class StringUtil.class
-                               CharsetFilter.class PasswordEncryptor.class"/>
+                               CharsetFilter.class PasswordEncryptor.class
+                               HttpUtil.class"/>
         </copy>
         <copy todir="${temp.dir}/${wsInvoker.app.name}${webinf.dir}/unmarshal">
             <fileset dir="${classes.dir}${packageRoot}/unmarshal"
@@ -1475,7 +1476,7 @@
         <copy todir="${temp.dir}/${monitor.app.name}${webinf.dir}/util">
             <fileset dir="${classes.dir}${packageRoot}/util"
                      includes="JDOMUtil.class StringUtil.class CharsetFilter.class
-                               PasswordEncryptor.class"/>
+                               PasswordEncryptor.class HttpUtil.class"/>
         </copy>
         <copy todir="${temp.dir}/${monitor.app.name}${webinf.dir}/engine/interfce">
             <fileset dir="${classes.dir}${packageRoot}/engine/interfce"
@@ -1909,7 +1910,7 @@
                      includes="JDOMUtil.class StringUtil.class PasswordEncryptor.class 
             	              MailSettings.class Sessions.class
             	              Sessions$InterfaceAClient.class XNode*.class
-                              Shutdown*.class"/>
+                              Shutdown*.class HttpUtil.class"/>
         </copy>
         <copy todir="${temp.dir}/${mail.app.name}${webinf.dir}/engine/interfce">
             <fileset dir="${classes.dir}${packageRoot}/engine/interfce"/>
@@ -1982,7 +1983,7 @@
             <fileset dir="${classes.dir}${packageRoot}/util"
                      includes="JDOMUtil.class StringUtil.class CharsetFilter.class
                                PasswordEncryptor.class XNode*.class
-                               HibernateEngine.class"/>
+                               HibernateEngine.class HttpUtil.class"/>
         </copy>
         <copy todir="${temp.dir}/${scheduling.app.name}${webinf.dir}/engine/interfce">
             <fileset dir="${classes.dir}${packageRoot}/engine/interfce"/>
@@ -2206,7 +2207,7 @@
             <fileset dir="${classes.dir}${packageRoot}/util"
                      includes="StringUtil.class CharsetFilter.class Sessions*.class
 	    JDOMUtil.class PasswordEncryptor.class HibernateEngine.class
-		    HibernateRegistry.class Shutdown*.class"/>
+		    HibernateRegistry.class Shutdown*.class HttpUtil.class"/>
         </copy>
         <copy todir="${temp.dir}/${docStore.app.name}/WEB-INF">
             <fileset file="${build.dir}/${docStore.app.name}/web.xml"/>

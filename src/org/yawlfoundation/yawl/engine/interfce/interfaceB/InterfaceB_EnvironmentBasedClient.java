@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.engine.interfce.interfaceB;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.jdom2.Document;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
@@ -51,7 +54,7 @@ public class InterfaceB_EnvironmentBasedClient extends Interface_Client {
      * Constructor.
      * @param backEndURIStr the back end uri of where to find
      * the engine.  A default deployment of this value is
-     * <a href="http://localhost:8080/yawl/ib">...</a>
+     * <a href="http://YAWL_WEBAPP_HOST:YAWL_WEBAPP_PORT/yawl/ib">...</a>
      */
     public InterfaceB_EnvironmentBasedClient(String backEndURIStr) {
         _backEndURIStr = backEndURIStr;

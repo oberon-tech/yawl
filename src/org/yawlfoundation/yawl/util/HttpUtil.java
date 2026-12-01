@@ -33,6 +33,17 @@ public class HttpUtil {
 
     private static final int TIMEOUT_MSECS = 2000;
 
+    public static final String YAWL_WEBAPP_HOST_VAR = "org.yawlfoundation.yawl.webapp.host";
+    public static final String YAWL_WEBAPP_PORT_VAR = "org.yawlfoundation.yawl.webapp.port";
+
+    public static String YAWL_WEBAPP_HOST;
+    public static String YAWL_WEBAPP_PORT;
+
+    static {
+        YAWL_WEBAPP_HOST = System.getProperty(YAWL_WEBAPP_HOST_VAR, "localhost");
+        YAWL_WEBAPP_PORT = System.getProperty(YAWL_WEBAPP_PORT_VAR, "8080");
+    }
+
     public static boolean isResponsive(URL url) {
         try {
             return resolveURL(url) != null;
@@ -91,6 +102,17 @@ public class HttpUtil {
         ReadableByteChannel rbc = Channels.newChannel(webFile.openStream());
         FileOutputStream fos = new FileOutputStream(toFile);
         fos.getChannel().transferFrom(rbc, 0, Long.MAX_VALUE);
+    }
+
+
+    public static String rewriteClientURL(String url) {
+        if (url == null) return null;
+        String host = YAWL_WEBAPP_HOST;
+        String port = YAWL_WEBAPP_PORT;
+        if ((host != null) && (port != null)) {
+            url = url.replaceFirst("://[^/]+", "://" + host + ":" + port);
+        }
+        return url;
     }
 
 

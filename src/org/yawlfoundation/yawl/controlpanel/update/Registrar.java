@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.controlpanel.update;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.controlpanel.update.table.AppEnum;
 import org.yawlfoundation.yawl.util.PasswordEncryptor;
 import org.yawlfoundation.yawl.util.StringUtil;
@@ -38,7 +41,7 @@ import java.util.Map;
  */
 public class Registrar {
 
-    private static final String URL_STR = "http://localhost:8080/yawl/ia";
+    private static final String URL_STR = "http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/yawl/ia";
     private String _handle;
 
 

@@ -18,6 +18,9 @@
 
 package org.yawlfoundation.yawl.documentStore;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import org.yawlfoundation.yawl.engine.interfce.Interface_Client;
 import org.yawlfoundation.yawl.util.PasswordEncryptor;
 
@@ -34,7 +37,7 @@ import java.net.URL;
 public class DocumentStoreClient extends Interface_Client {
 
     // the uri of the YAWL doc store. A default would be:
-    // "http://localhost:8080/documentStore/"
+    // "http://YAWL_WEBAPP_HOST:YAWL_WEBAPP_PORT/documentStore/"
     protected String _storeURI;
 
     /**

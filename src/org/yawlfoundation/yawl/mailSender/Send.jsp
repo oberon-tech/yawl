@@ -2,6 +2,7 @@
 <%@ page import="org.yawlfoundation.yawl.engine.interfce.Marshaller" %>
 <%@ page import="org.yawlfoundation.yawl.engine.interfce.WorkItemRecord" %>
 <%@ page import="org.yawlfoundation.yawl.mailSender.MailSender"%>
+<%@ page import="org.yawlfoundation.yawl.util.HttpUtil" %>
 
 <%@ page import="org.apache.commons.fileupload.servlet.*,
     org.apache.commons.fileupload.disk.*,
@@ -132,7 +133,7 @@ try{
 		MailSender _MailController = (MailSender) application.getAttribute("controller");
 		_MailController.SendEmail( SMTP, Port, Login, password, To, Alias, object, content, fileLocation);
 			
-			String redirectURL = "http://localhost:8080/resourceService/" + 
+			String redirectURL = "http://" + HttpUtil.YAWL_WEBAPP_HOST + ":" + HttpUtil.YAWL_WEBAPP_PORT + "/resourceService/" + 
 			"faces/userWorkQueues.jsp";
 			response.sendRedirect(response.encodeURL(redirectURL));
 } catch  (Exception e){

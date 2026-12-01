@@ -24,6 +24,7 @@ import org.yawlfoundation.yawl.engine.interfce.EngineGateway;
 import org.yawlfoundation.yawl.engine.interfce.EngineGatewayImpl;
 import org.yawlfoundation.yawl.engine.interfce.ServletUtils;
 import org.yawlfoundation.yawl.exceptions.YPersistenceException;
+import org.yawlfoundation.yawl.util.HttpUtil;
 
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
@@ -86,7 +87,7 @@ public class InterfaceX_EngineSideServer extends HttpServlet {
             String listenerURI = context.getInitParameter("InterfaceXListener");
             if (listenerURI != null) {
                 for (String uri : listenerURI.split(";")) {
-                    _engine.addInterfaceXListener(uri);
+                    _engine.addInterfaceXListener(HttpUtil.rewriteClientURL(uri));
                 }    
             }
 

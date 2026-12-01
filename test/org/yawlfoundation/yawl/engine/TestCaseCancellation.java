@@ -1,5 +1,8 @@
 package org.yawlfoundation.yawl.engine;
 
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_HOST;
+import static org.yawlfoundation.yawl.util.HttpUtil.YAWL_WEBAPP_PORT;
+
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -44,7 +47,7 @@ public class TestCaseCancellation extends TestCase {
     public void setUp() throws YAWLException, YSchemaBuildingException, YSyntaxException, JDOMException, IOException, YStateException, YPersistenceException, YDataStateException, URISyntaxException, YEngineStateException, YQueryException {
         _engine = YEngine.getInstance();
         EngineClearer.clear(_engine);
-        _engine.setDefaultWorklist("http://localhost:8080/resourceService/ib#resource");
+        _engine.setDefaultWorklist("http://" + YAWL_WEBAPP_HOST + ":" + YAWL_WEBAPP_PORT + "/resourceService/ib#resource");
         _logdata = new YLogDataItemList();
         _repository = _engine.getWorkItemRepository();
         URL fileURL = getClass().getResource("CaseCancellation.xml");
