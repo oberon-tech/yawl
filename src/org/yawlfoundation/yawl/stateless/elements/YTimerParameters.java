@@ -27,12 +27,14 @@ import org.yawlfoundation.yawl.util.StringUtil;
 import org.yawlfoundation.yawl.util.XNode;
 import org.yawlfoundation.yawl.util.XNodeParser;
 
+import javax.xml.datatype.DatatypeConfigurationException;
+import javax.xml.datatype.DatatypeConstants;
+import javax.xml.datatype.DatatypeFactory;
 import javax.xml.datatype.Duration;
+import javax.xml.datatype.XMLGregorianCalendar;
+import javax.xml.namespace.QName;
 import java.text.SimpleDateFormat;
-import java.time.OffsetDateTime;
-import java.util.Calendar;
 import java.util.Date;
-import java.util.GregorianCalendar;
 
 import static org.yawlfoundation.yawl.engine.YWorkItemStatus.statusEnabled;
 import static org.yawlfoundation.yawl.engine.YWorkItemStatus.statusExecuting;
@@ -196,13 +198,22 @@ public class YTimerParameters {
             return true;
         }
 
-        try {                                 // test for xsd datetime
-            OffsetDateTime odt = OffsetDateTime.parse(expiry);
-            Calendar calendar = GregorianCalendar.from(odt.toZonedDateTime());
-            set(trigger, calendar.getTime());
-            return true;
+        try {                                 // test for xsd dateTime or date
+            // XMLGregorianCalendar accepts an optional timezone, fractional seconds
+            // and date-only values; a missing timezone defaults to local time.
+            // Other lexical forms it accepts (e.g. gYear, which a long would match)
+            // are rejected here so they trickle down
+            XMLGregorianCalendar xmlCal = DatatypeFactory.newInstance()
+                    .newXMLGregorianCalendar(expiry.trim());
+            QName xsdType = xmlCal.getXMLSchemaType();
+            if (DatatypeConstants.DATETIME.equals(xsdType) ||
+                    DatatypeConstants.DATE.equals(xsdType)) {
+                set(trigger, xmlCal.toGregorianCalendar().getTime());
+                return true;
+            }
         }
-        catch (IllegalArgumentException pe) {
+        catch (IllegalArgumentException | IllegalStateException |
+               DatatypeConfigurationException e) {
             // do nothing here - trickle down
         }
 

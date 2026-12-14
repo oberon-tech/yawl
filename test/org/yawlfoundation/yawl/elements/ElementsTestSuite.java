@@ -40,6 +40,7 @@ public class ElementsTestSuite extends TestSuite{
         suite.addTestSuite(TestYNetElement.class);
         suite.addTestSuite(TestYOutputCondition.class);
         suite.addTestSuite(TestYSpecification.class);
+        suite.addTestSuite(TestYTimerParameters.class);
         //return
         return suite;
     }
