@@ -25,6 +25,7 @@ import org.yawlfoundation.yawl.engine.ObserverGateway;
 import org.yawlfoundation.yawl.engine.YEngine;
 import org.yawlfoundation.yawl.engine.YSpecificationID;
 import org.yawlfoundation.yawl.engine.interfce.*;
+import org.yawlfoundation.yawl.engine.time.TimerDefaults;
 import org.yawlfoundation.yawl.engine.time.workdays.HolidayLoader;
 import org.yawlfoundation.yawl.exceptions.YAWLException;
 import org.yawlfoundation.yawl.exceptions.YPersistenceException;
@@ -114,6 +115,9 @@ public class InterfaceB_EngineBasedServer extends YHttpServlet {
             if (timerLocationConfig != null) {
                 new HolidayLoader(false).startupCheck(timerLocationConfig);
             }
+
+            // set the default time of day and timezone for timer expiry dates
+            setTimerDefaults(context);
             
             // set the OR-join enablement strategy
             int orJoinStrategy = getIntFromContext("OrJoinEnablementStrategy");
@@ -146,6 +150,31 @@ public class InterfaceB_EngineBasedServer extends YHttpServlet {
                     "consult the logs for details");
             throw new UnavailableException("Unspecified engine failure");
         }
+    }
+
+
+    /**
+     * Sets the default time of day and timezone applied to timer expiry values that
+     * are dates, or dateTimes without a timezone. An invalid value is logged and
+     * ignored, leaving the default (midnight; the JVM's default timezone).
+     */
+    private void setTimerDefaults(ServletContext context) {
+        try {
+            TimerDefaults.setTimeOfDay(context.getInitParameter("TimerDefaultTimeOfDay"));
+        }
+        catch (IllegalArgumentException iae) {
+            _log.warn("{}. Using the default time of day '{}'.", iae.getMessage(),
+                    TimerDefaults.getTimeOfDay());
+        }
+        try {
+            TimerDefaults.setZone(context.getInitParameter("TimerDefaultTimezone"));
+        }
+        catch (IllegalArgumentException iae) {
+            _log.warn("{}. Using the default timezone '{}'.", iae.getMessage(),
+                    TimerDefaults.getZone());
+        }
+        _log.info("Timer expiry dates default to time of day {}, timezone {}",
+                TimerDefaults.getTimeOfDay(), TimerDefaults.getZone());
     }
 
 

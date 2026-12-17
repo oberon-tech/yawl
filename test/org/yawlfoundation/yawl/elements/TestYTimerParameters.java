@@ -2,10 +2,12 @@ package org.yawlfoundation.yawl.elements;
 
 import junit.framework.TestCase;
 import org.jdom2.Element;
+import org.yawlfoundation.yawl.engine.time.TimerDefaults;
 import org.yawlfoundation.yawl.util.JDOMUtil;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.util.Date;
@@ -21,6 +23,13 @@ import java.util.Date;
 public class TestYTimerParameters extends TestCase {
 
     private static final String TRIGGER = "OnEnabled";
+
+
+    @Override
+    protected void setUp() { TimerDefaults.reset(); }
+
+    @Override
+    protected void tearDown() { TimerDefaults.reset(); }
 
 
     private Element timerValue(String expiry) {
@@ -138,6 +147,43 @@ public class TestYTimerParameters extends TestCase {
             fail("expected IllegalArgumentException for missing expiry");
         }
         catch (IllegalArgumentException expected) { /* pass */ }
+    }
+
+
+    // ---- engine-wide defaults for date-only and timezone-less expiry values ----
+
+    public void testConfiguredDefaultsApplyToDate() {
+        TimerDefaults.setTimeOfDay("08:00");
+        TimerDefaults.setZone("Australia/Brisbane");
+        assertExpiry("2026-12-20", Date.from(Instant.parse("2026-12-19T22:00:00Z")));
+    }
+
+
+    public void testConfiguredZoneAppliesToDateTimeWithoutZone() {
+        TimerDefaults.setTimeOfDay("08:00");
+        TimerDefaults.setZone("Australia/Brisbane");
+        assertExpiry("2026-12-20T10:00:00", Date.from(Instant.parse("2026-12-20T00:00:00Z")));
+    }
+
+
+    public void testConfiguredDefaultsDontOverrideGivenZone() {
+        TimerDefaults.setTimeOfDay("08:00");
+        TimerDefaults.setZone("Australia/Brisbane");
+        assertExpiry("2026-12-20T10:00:00Z", Date.from(Instant.parse("2026-12-20T10:00:00Z")));
+        assertExpiry("2026-12-20Z", Date.from(Instant.parse("2026-12-20T08:00:00Z")));
+    }
+
+
+    public void testConfiguredDefaultsDontAffectDurationOrMillis() {
+        TimerDefaults.setTimeOfDay("08:00");
+        TimerDefaults.setZone("Australia/Brisbane");
+        long ms = 1797724800000L;
+        assertExpiry(String.valueOf(ms), new Date(ms));
+
+        YTimerParameters params = new YTimerParameters();
+        params.parseYTimerType(timerValue("PT10M"));
+        assertEquals(YTimerParameters.TimerType.Duration, params.getTimerType());
+        assertEquals("PT10M", params.getDuration().toString());
     }
 
 

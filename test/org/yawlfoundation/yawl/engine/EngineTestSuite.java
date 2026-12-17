@@ -1,5 +1,6 @@
 package org.yawlfoundation.yawl.engine;
 
+import org.yawlfoundation.yawl.engine.time.TestTimerDefaults;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -32,6 +33,7 @@ public class EngineTestSuite extends TestCase{
         suite.addTestSuite(TestYWorkItem.class);
         suite.addTestSuite(TestYWorkItemID.class);
         suite.addTestSuite(TestYWorkItemRepository.class);
+        suite.addTestSuite(TestTimerDefaults.class);
         return suite;
     }
 

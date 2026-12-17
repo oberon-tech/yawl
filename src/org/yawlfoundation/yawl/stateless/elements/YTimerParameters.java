@@ -20,6 +20,7 @@ package org.yawlfoundation.yawl.stateless.elements;
 
 import org.jdom2.Element;
 import org.yawlfoundation.yawl.engine.YWorkItemStatus;
+import org.yawlfoundation.yawl.engine.time.TimerDefaults;
 import org.yawlfoundation.yawl.engine.time.YTimer;
 import org.yawlfoundation.yawl.engine.time.workdays.WorkDayAdjuster;
 import org.yawlfoundation.yawl.stateless.engine.time.YWorkItemTimer;
@@ -34,6 +35,7 @@ import javax.xml.datatype.Duration;
 import javax.xml.datatype.XMLGregorianCalendar;
 import javax.xml.namespace.QName;
 import java.text.SimpleDateFormat;
+import java.time.DateTimeException;
 import java.util.Date;
 
 import static org.yawlfoundation.yawl.engine.YWorkItemStatus.statusEnabled;
@@ -212,20 +214,21 @@ public class YTimerParameters {
 
         try {                                 // test for xsd dateTime or date
             // XMLGregorianCalendar accepts an optional timezone, fractional seconds
-            // and date-only values; a missing timezone defaults to local time.
-            // Other lexical forms it accepts (e.g. gYear, which a long would match)
-            // are rejected here so they trickle down
+            // and date-only values; TimerDefaults supplies the time of day for a date
+            // and the timezone if none is given. Other lexical forms it accepts
+            // (e.g. gYear, which a long would match) are rejected here so they
+            // trickle down
             XMLGregorianCalendar xmlCal = DatatypeFactory.newInstance()
                     .newXMLGregorianCalendar(expiry.trim());
             QName xsdType = xmlCal.getXMLSchemaType();
             if (DatatypeConstants.DATETIME.equals(xsdType) ||
                     DatatypeConstants.DATE.equals(xsdType)) {
-                set(trigger, xmlCal.toGregorianCalendar().getTime());
+                set(trigger, TimerDefaults.resolve(xmlCal));
                 return true;
             }
         }
         catch (IllegalArgumentException | IllegalStateException |
-               DatatypeConfigurationException e) {
+               DateTimeException | DatatypeConfigurationException e) {
             // do nothing here - trickle down
         }
 

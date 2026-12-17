@@ -134,6 +134,43 @@
 
     <context-param>
         <description>
+            The time of day at which a work item timer expires when its expiry value
+            is a date only (e.g. 2026-12-20), as a 24-hour time such as '08:00' or
+            '17:30:00'. Timers with a dateTime expiry value are not affected.
+
+            The value can be left blank, in which case a date expires at midnight
+            (00:00) at the start of that day.
+
+            The setting applies when a timer is started; it does not change the
+            expiry of timers that are already running.
+        </description>
+        <param-name>TimerDefaultTimeOfDay</param-name>
+        <param-value></param-value>
+    </context-param>
+
+    <context-param>
+        <description>
+            The timezone of a work item timer's expiry value when the value is a
+            date or dateTime that does not specify a timezone (e.g. 2026-12-20 or
+            2026-12-20T08:00:00). A timezone given in the value (e.g.
+            2026-12-20T08:00:00+10:00) always takes precedence.
+
+            Use a region ID such as 'Australia/Brisbane' or 'America/New_York',
+            which follows daylight saving changes, or a fixed offset such as
+            '+10:00' or 'UTC'.
+
+            The value can be left blank, in which case the engine server's default
+            timezone is used.
+
+            The setting applies when a timer is started; it does not change the
+            expiry of timers that are already running.
+        </description>
+        <param-name>TimerDefaultTimezone</param-name>
+        <param-value></param-value>
+    </context-param>
+
+    <context-param>
+        <description>
              Set this value to a fully qualified name of a class on the classpath that
              extends YEngine and supports additional functionality as required.
         </description>
