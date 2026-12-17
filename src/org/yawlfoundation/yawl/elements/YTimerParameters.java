@@ -173,6 +173,18 @@ public class YTimerParameters {
     public void setWorkDaysOnly(boolean workDaysOnly) { _workDaysOnly = workDaysOnly; }
 
 
+    /**
+     * Reads a 'workdays' element value, which is an xs:boolean
+     * @param value the element's text, or null if the element is absent
+     * @return true only for the xs:boolean true values "true" and "1"
+     */
+    public static boolean parseWorkDays(String value) {
+        if (value == null) return false;
+        String v = value.trim();
+        return v.equals("true") || v.equals("1");
+    }
+
+
     public TimerType getTimerType() { return _timerType; }
 
 
@@ -189,7 +201,7 @@ public class YTimerParameters {
         String expiry = node.getChildText("expiry");
         if (expiry == null) throw new IllegalArgumentException("Missing 'expiry' parameter");
 
-        setWorkDaysOnly(node.getChild("workdays") != null);
+        setWorkDaysOnly(parseWorkDays(node.getChildText("workdays")));
 
         if (expiry.startsWith("P")) {         // duration types start with P
             Duration duration = StringUtil.strToDuration(expiry);

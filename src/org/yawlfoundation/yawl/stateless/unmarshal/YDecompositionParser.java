@@ -430,8 +430,8 @@ public class YDecompositionParser {
                     }
                 }
             }
-            Element workDaysElem = timerElem.getChild("workdays", _yawlNS);
-            timerParameters.setWorkDaysOnly(workDaysElem != null);
+            timerParameters.setWorkDaysOnly(YTimerParameters.parseWorkDays(
+                    timerElem.getChildText("workdays", _yawlNS)));
             
             task.setTimerParameters(timerParameters);
         }

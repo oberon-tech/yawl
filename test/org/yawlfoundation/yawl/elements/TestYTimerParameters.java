@@ -140,4 +140,76 @@ public class TestYTimerParameters extends TestCase {
         catch (IllegalArgumentException expected) { /* pass */ }
     }
 
+
+    // ---- workdays: an xs:boolean, previously treated as true whenever present ----
+
+    private Element timerValueWithWorkDays(String workdaysElement) {
+        return JDOMUtil.stringToElement("<LaunchTimer>" +
+                "<trigger>" + TRIGGER + "</trigger>" +
+                "<expiry>PT10M</expiry>" +
+                workdaysElement +
+                "</LaunchTimer>");
+    }
+
+
+    private void assertWorkDays(String workdaysElement, boolean expected) {
+        YTimerParameters params = new YTimerParameters();
+        params.parseYTimerType(timerValueWithWorkDays(workdaysElement));
+        assertEquals(workdaysElement, expected, params.isWorkDaysOnly());
+
+        org.yawlfoundation.yawl.stateless.elements.YTimerParameters slParams =
+                new org.yawlfoundation.yawl.stateless.elements.YTimerParameters();
+        slParams.parseYTimerType(timerValueWithWorkDays(workdaysElement));
+        assertEquals("stateless: " + workdaysElement, expected, slParams.isWorkDaysOnly());
+    }
+
+
+    public void testWorkDaysFalse() {
+        assertWorkDays("<workdays>false</workdays>", false);
+        assertWorkDays("<workdays>0</workdays>", false);
+    }
+
+
+    public void testWorkDaysTrue() {
+        assertWorkDays("<workdays>true</workdays>", true);
+        assertWorkDays("<workdays>1</workdays>", true);
+        assertWorkDays("<workdays> true </workdays>", true);
+    }
+
+
+    public void testWorkDaysAbsent() {
+        assertWorkDays("", false);
+    }
+
+
+    public void testParseWorkDays() {
+        assertFalse(YTimerParameters.parseWorkDays(null));
+        assertFalse(YTimerParameters.parseWorkDays(""));
+        assertFalse(YTimerParameters.parseWorkDays("false"));
+        assertFalse(YTimerParameters.parseWorkDays("0"));
+        assertFalse(YTimerParameters.parseWorkDays("TRUE"));    // xs:boolean is case-sensitive
+        assertTrue(YTimerParameters.parseWorkDays("true"));
+        assertTrue(YTimerParameters.parseWorkDays("1"));
+        assertTrue(YTimerParameters.parseWorkDays(" 1 "));
+    }
+
+
+    // the stateless timer is persisted with toXML and restored with fromXNode
+    public void testStatelessWorkDaysRoundTrip() {
+        for (boolean workdays : new boolean[] {true, false}) {
+            org.yawlfoundation.yawl.stateless.elements.YTimerParameters params =
+                    new org.yawlfoundation.yawl.stateless.elements.YTimerParameters();
+            params.parseYTimerType(timerValueWithWorkDays(
+                    "<workdays>" + workdays + "</workdays>"));
+            String xml = params.toXML();
+
+            org.yawlfoundation.yawl.stateless.elements.YTimerParameters restored =
+                    new org.yawlfoundation.yawl.stateless.elements.YTimerParameters();
+            // fromXNode expects the <timer> element's parent
+            restored.fromXNode(new org.yawlfoundation.yawl.util.XNodeParser()
+                    .parse("<task>" + xml + "</task>"));
+            assertEquals(xml, workdays, restored.isWorkDaysOnly());
+        }
+    }
+
 }
