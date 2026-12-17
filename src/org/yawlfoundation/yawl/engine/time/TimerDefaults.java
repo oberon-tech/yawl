@@ -42,8 +42,9 @@ import java.util.Date;
  * Unless set, the default time of day is midnight and the default timezone is the
  * JVM's default timezone, which matches the behaviour before these defaults existed.
  * The stateful engine sets them from the 'TimerDefaultTimeOfDay' and
- * 'TimerDefaultTimezone' context parameters; a stateless engine host may call the
- * setters directly. Shared by the stateful and stateless engines.
+ * 'TimerDefaultTimezone' context parameters, each overridden by the JVM system
+ * property of the same name prefixed with 'org.yawlfoundation.time.' if set; a
+ * stateless engine host may call the setters directly. Shared by the stateful and stateless engines.
  */
 public final class TimerDefaults {
 

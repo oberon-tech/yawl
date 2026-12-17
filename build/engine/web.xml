@@ -143,6 +143,12 @@
 
             The setting applies when a timer is started; it does not change the
             expiry of timers that are already running.
+
+            The JVM system property 'org.yawlfoundation.time.TimerDefaultTimeOfDay', if set
+            and not blank, overrides this value, e.g. in Tomcat's CATALINA_OPTS:
+            -Dorg.yawlfoundation.time.TimerDefaultTimeOfDay=...
+            If the system property's value is invalid, it is logged and this
+            value is used.
         </description>
         <param-name>TimerDefaultTimeOfDay</param-name>
         <param-value></param-value>
@@ -164,6 +170,12 @@
 
             The setting applies when a timer is started; it does not change the
             expiry of timers that are already running.
+
+            The JVM system property 'org.yawlfoundation.time.TimerDefaultTimezone', if set
+            and not blank, overrides this value, e.g. in Tomcat's CATALINA_OPTS:
+            -Dorg.yawlfoundation.time.TimerDefaultTimezone=...
+            If the system property's value is invalid, it is logged and this
+            value is used.
         </description>
         <param-name>TimerDefaultTimezone</param-name>
         <param-value></param-value>

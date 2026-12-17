@@ -44,6 +44,8 @@ import java.net.URISyntaxException;
 import java.rmi.RemoteException;
 import java.util.Date;
 import java.util.Enumeration;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 
 /**
@@ -153,28 +155,64 @@ public class InterfaceB_EngineBasedServer extends YHttpServlet {
     }
 
 
+    private static final String TIMER_PROPERTY_PREFIX = "org.yawlfoundation.time.";
+
     /**
      * Sets the default time of day and timezone applied to timer expiry values that
-     * are dates, or dateTimes without a timezone. An invalid value is logged and
-     * ignored, leaving the default (midnight; the JVM's default timezone).
+     * are dates, or dateTimes without a timezone. Each is read from the first valid
+     * value of:
+     * <ol>
+     *   <li>the JVM system property TIMER_PROPERTY_PREFIX + name, if set and not
+     *       blank (e.g. -Dorg.yawlfoundation.time.TimerDefaultTimezone=... in
+     *       CATALINA_OPTS);</li>
+     *   <li>the context parameter 'name';</li>
+     *   <li>the built-in default (midnight; the JVM's default timezone).</li>
+     * </ol>
+     * An invalid value is logged and the next source is tried.
      */
     private void setTimerDefaults(ServletContext context) {
-        try {
-            TimerDefaults.setTimeOfDay(context.getInitParameter("TimerDefaultTimeOfDay"));
-        }
-        catch (IllegalArgumentException iae) {
-            _log.warn("{}. Using the default time of day '{}'.", iae.getMessage(),
-                    TimerDefaults.getTimeOfDay());
-        }
-        try {
-            TimerDefaults.setZone(context.getInitParameter("TimerDefaultTimezone"));
-        }
-        catch (IllegalArgumentException iae) {
-            _log.warn("{}. Using the default timezone '{}'.", iae.getMessage(),
-                    TimerDefaults.getZone());
-        }
+        setTimerDefault(context, "TimerDefaultTimeOfDay", "time of day",
+                TimerDefaults::setTimeOfDay, TimerDefaults::getTimeOfDay);
+        setTimerDefault(context, "TimerDefaultTimezone", "timezone",
+                TimerDefaults::setZone, TimerDefaults::getZone);
+
         _log.info("Timer expiry dates default to time of day {}, timezone {}",
                 TimerDefaults.getTimeOfDay(), TimerDefaults.getZone());
+    }
+
+
+    /**
+     * Applies one timer default from the system property, else the context
+     * parameter, else the built-in default
+     * @param name the context parameter name, and system property name suffix
+     * @param description the setting's description, for log messages
+     * @param setter sets the value; throws IllegalArgumentException if invalid, and
+     *               resets to the built-in default if null or blank
+     * @param getter gets the value that has been set
+     */
+    private void setTimerDefault(ServletContext context, String name, String description,
+                                 Consumer<String> setter, Supplier<Object> getter) {
+        String propName = TIMER_PROPERTY_PREFIX + name;
+        String propValue = System.getProperty(propName);
+        if (propValue != null && ! propValue.isBlank()) {
+            try {
+                setter.accept(propValue);
+                return;
+            }
+            catch (IllegalArgumentException iae) {
+                _log.warn("{} (from system property {}). Trying context parameter {}.",
+                        iae.getMessage(), propName, name);
+            }
+        }
+
+        try {
+            setter.accept(context.getInitParameter(name));
+        }
+        catch (IllegalArgumentException iae) {
+            setter.accept(null);                                // built-in default
+            _log.warn("{} (from context parameter {}). Using the default {} '{}'.",
+                    iae.getMessage(), name, description, getter.get());
+        }
     }
 
 
