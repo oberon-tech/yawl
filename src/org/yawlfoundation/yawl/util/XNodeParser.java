@@ -162,7 +162,7 @@ public class XNodeParser {
         // if there are any attributes defined, add them to the node
         String attributes = strSubtract(s, name).trim();
         if (attributes.length() > 0) {
-            String[] attributeParts = _attributeSplitter.split(attributes);
+            String[] attributeParts = _attributeSplitter.split(attributes, -1);   // -1: keep trailing empty value
             for (int i=0; i < attributeParts.length - 1; i=i+2) {
                 node.addAttribute(attributeParts[i].trim(), attributeParts[i+1].trim());
             }    
